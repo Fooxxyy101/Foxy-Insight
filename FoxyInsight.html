@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foxy Anderson</title>
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Menggunakan font Poppins dan Space Mono untuk tampilan unik */
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #0d1117; /* Latar belakang gelap */
+        color: #c9d1d9; /* Teks terang */
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Styling untuk blob latar belakang */
+      .animated-blob {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: linear-gradient(135deg, #0af5ff, #8262ff);
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        z-index: 0;
+        animation: moveBlob 15s infinite ease-in-out alternate;
+      }
+
+      @keyframes moveBlob {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        25% {
+          transform: translate(-100px, 150px) scale(1.1);
+        }
+        50% {
+          transform: translate(150px, -100px) scale(0.9);
+        }
+        75% {
+          transform: translate(-50px, -50px) scale(1.2);
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+      }
+
+      /* Efek hover pada tombol */
+      .btn-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(0, 245, 255, 0.5);
+      }
+
+      /* Animasi fade-in */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeIn 0.8s forwards;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Styling untuk card dengan efek glow */
+      .card-glow {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease-in-out;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .card-glow::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        background: radial-gradient(circle, #0af5ff 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        z-index: -1;
+      }
+
+      .card-glow:hover {
+        border-color: #0af5ff;
+        transform: scale(1.03);
+        box-shadow: 0 0 25px rgba(0, 245, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Blob latar belakang -->
+    <div class="animated-blob top-1/2 left-1/4"></div>
+    <div class="animated-blob bottom-1/4 right-1/3 animation-delay-5000"></div>
+
+    <!-- Konten halaman, z-index agar di atas blob -->
+    <div class="relative z-10">
+      <!-- Hero Section -->
+      <header class="text-white py-20 md:py-32">
+        <div class="container mx-auto px-6 text-center">
+          <!-- Navbar -->
+          <nav
+            class="absolute top-0 left-0 right-0 p-6 flex justify-between items-center z-20"
+          >
+            <div class="text-2xl font-extrabold font-space-mono">Foxy</div>
+            <div class="hidden md:flex space-x-6 text-sm">
+              <a href="#" class="hover:text-cyan-400 transition-colors"
+                >Home page</a
+              >
+              <a href="#" class="hover:text-cyan-400 transition-colors"
+                >Project</a
+              >
+              <a href="#" class="hover:text-cyan-400 transition-colors"
+                >Service</a
+              >
+              <a href="#" class="hover:text-cyan-400 transition-colors"
+                >Contact</a
+              >
+            </div>
+            <div class="md:hidden">
+              <!-- Tombol menu untuk mobile -->
+              <button
+                id="mobile-menu-btn"
+                class="focus:outline-none text-white"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16m-7 6h7"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Mobile Menu (tersembunyi secara default) -->
+          <div
+            id="mobile-menu"
+            class="fixed top-0 left-0 w-full h-full bg-[#0d1117] bg-opacity-95 z-30 hidden transition-transform transform -translate-y-full"
+          >
+            <div class="flex justify-end p-6">
+              <button id="close-mobile-menu-btn" class="text-white">
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <nav
+              class="flex flex-col items-center space-y-8 text-2xl font-space-mono"
+            >
+              <a href="#" class="text-white hover:text-cyan-400">Home page</a>
+              <a href="#" class="text-white hover:text-cyan-400">Project</a>
+              <a href="#" class="text-white hover:text-cyan-400">Service</a>
+              <a href="#" class="text-white hover:text-cyan-400">Contact</a>
+            </nav>
+          </div>
+
+          <div class="mt-16 fade-in" style="animation-delay: 0.2s">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+              Welcome to our website
+            </h1>
+            <p class="text-lg md:text-xl font-light mb-8 max-w-2xl mx-auto">
+              Catur Agus Hardika.
+            </p>
+            <div class="space-x-4">
+              <a
+                href="#"
+                class="bg-cyan-500 text-gray-900 font-bold py-3 px-8 rounded-full shadow-lg btn-hover transition-all duration-300"
+                >About me</a
+              >
+              <a
+                href="#"
+                class="border border-cyan-500 text-cyan-500 font-bold py-3 px-8 rounded-full btn-hover transition-all duration-300"
+                >My expertise</a
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Fitur Section -->
+      <section class="py-16 md:py-24">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12 fade-in" style="animation-delay: 0.4s">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              I will tell you about me
+            </h2>
+            <p class="text-gray-400">We tell about my skills .</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div
+              class="card-glow p-8 rounded-2xl text-center fade-in"
+              style="animation-delay: 0.6s"
+            >
+              <div
+                class="w-16 h-16 bg-cyan-900 text-cyan-400 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-8 h-8"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 21h7a2 2 0 002-2V9a2 2 0 00-2-2h-7a2 2 0 00-2 2v10a2 2 0 002 2zM9 13.5L12 16.5L15 13.5"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold mb-2 text-white">My personal</h3>
+              <p class="text-gray-400">
+                Besides learning to code, I also enjoy mountain climbing.
+                Personally, mountain climbing is one of the places I can find
+                peace and tranquility, as I enjoy being at one with nature,
+                which is why I prefer it.
+              </p>
+            </div>
+            <!-- Card 2 -->
+            <div
+              class="card-glow p-8 rounded-2xl text-center fade-in"
+              style="animation-delay: 0.8s"
+            >
+              <div
+                class="w-16 h-16 bg-cyan-900 text-cyan-400 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-8 h-8"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold mb-2 text-white">About me</h3>
+              <p class="text-gray-400">
+                Hello, my real name is Catur Agus Hardika, my stage name is Foxy
+                Anderson, I live in Demak, Central Java. I am an IT Developer
+                (Senior Developer/Technical Lead)..
+              </p>
+            </div>
+            <!-- Card 3 -->
+            <div
+              class="card-glow p-8 rounded-2xl text-center fade-in"
+              style="animation-delay: 1s"
+            >
+              <div
+                class="w-16 h-16 bg-cyan-900 text-cyan-400 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-8 h-8"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8c1.657 0 3 1.343 3 3s-1.343 3-3 3-3-1.343-3-3 1.343-3 3-3zM21 12c0-4.97-4.03-9-9-9S3 7.03 3 12s4.03 9 9 9 9-4.03 9-9z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold mb-2 text-white">
+                My old story
+              </h3>
+              <p class="text-gray-400">
+                I have only been learning coding for about 6 years, to be
+                precise in 2025, I learned coding because at that time I thought
+                that with the development of technology, it would become more
+                sophisticated, therefore I learned coding so as not to be left
+                behind by technology, I am very aware that today's technology
+                can change everything, and can be used as additional income.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section
+        class="py-16 md:py-24 bg-gray-900 text-white rounded-3xl mx-6 md:mx-12 mb-12"
+      >
+        <div class="container mx-auto px-6 text-center">
+          <h2
+            class="text-3xl md:text-5xl font-extrabold mb-4 fade-in"
+            style="animation-delay: 1.2s"
+          >
+            Different times
+          </h2>
+          <p
+            class="text-lg mb-8 max-w-2xl mx-auto text-gray-400 fade-in"
+            style="animation-delay: 1.4s"
+          >
+            See you next time.
+          </p>
+          <a
+            href="#"
+            class="bg-cyan-500 hover:bg-cyan-600 text-gray-900 font-bold py-3 px-10 rounded-full shadow-xl btn-hover transition-transform duration-300 fade-in"
+            style="animation-delay: 1.6s"
+            >home page</a
+          >
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-8 text-center text-gray-500 text-sm">
+        <p>&copy; Released in 2025, Creator of Foxy Anderson.</p>
+      </footer>
+    </div>
+
+    <script>
+      // JavaScript untuk animasi dan interaksi
+      document.addEventListener("DOMContentLoaded", () => {
+        // Animasi fade-in saat halaman dimuat
+        const fadeInElements = document.querySelectorAll(".fade-in")
+        fadeInElements.forEach((el) => {
+          el.style.animationPlayState = "running"
+        })
+
+        // Toggling menu mobile
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn")
+        const mobileMenu = document.getElementById("mobile-menu")
+        const closeMobileMenuBtn = document.getElementById(
+          "close-mobile-menu-btn"
+        )
+
+        mobileMenuBtn.addEventListener("click", () => {
+          mobileMenu.classList.remove("hidden")
+          setTimeout(() => {
+            mobileMenu.classList.remove("-translate-y-full")
+          }, 10)
+        })
+
+        closeMobileMenuBtn.addEventListener("click", () => {
+          mobileMenu.classList.add("-translate-y-full")
+          setTimeout(() => {
+            mobileMenu.classList.add("hidden")
+          }, 500) // Sesuaikan dengan durasi transisi
+        })
+      })
+    </script>
+  </body>
+</html>
